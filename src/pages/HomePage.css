@@ -1,0 +1,223 @@
+/* === HOMEPAGE LAYOUT === */
+.homepage {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;   /* center horizontally */
+  align-items: flex-start;    /* push content to the top */
+  padding-top: 60px;          /* distance from top */
+  box-sizing: border-box;
+
+  /* Clean background with soft dark overlay */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.40)),
+    url("/profile.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* === OVERLAY FOR EXTRA DEPTH === */
+.homepage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); /* balanced darkness */
+  z-index: 0;
+}
+
+/* === MAIN CONTAINER (UPDATED FOR CENTERING) === */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;             /* Added */
+  padding: 0 20px;          /* Updated: remove top padding */
+  display: flex;
+  align-items: center;      /* NEW → vertical centering */
+  justify-content: center;
+  text-align: center;
+
+  /* fade-in animation */
+  animation: fadeUp 0.9s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === HERO TEXT === */
+.hero-content {
+  position: absolute;   /* allow placing anywhere */
+  top: 40px;            /* distance from top */
+  left: 10px;           /* distance from left */
+  max-width: 700px;
+  text-align: center;     /* make text left aligned */
+}
+
+/* Remove incorrect flex from H1 */
+.hero-content h1 {
+  color: white;
+  text-align: left;       /* Fixed → correct way to center text */
+  font-size: 40px;
+}
+
+.hero-content p {
+  color: white;
+  text-align: center; 
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin-bottom: 10px;
+  font-weight: 800;
+
+  /* Subtle glow + shadow */
+  text-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+}
+.hero-subtitle span {
+  position: relative;
+  padding-right: 12px;
+  margin-right: 12px;
+  
+}
+
+.hero-subtitle span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ddd; /* line color */
+}
+
+.color-1
+{
+    color: yellow;
+    font-weight: 600;
+    font-size: 15px;
+}
+.color-2
+{
+    color: red;
+    font-weight: 600;
+    font-size: 15px;
+}
+.color-3
+{
+    color: green;
+    font-weight: 600;
+    font-size: 15px;
+}
+/* === CTA BUTTONS === */
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 160px;
+  border: none;
+  transition: 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+  color: #042331;
+  box-shadow: 0 8px 24px rgba(6, 182, 212, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(6, 182, 212, 0.28);
+  color: white;
+}
+
+.btn-outline {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: white;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* === STATS CARD (UPDATED TO BE CENTER-RIGHT) === */
+.stats-card {
+  position: absolute;
+  right: 5px;
+  top: 75px;                     /* NEW → Move to middle height */
+  transform: translateY(-50%);  /* NEW → Perfect vertical centering */
+
+  width: 280px;
+  padding: 16px 20px;
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+
+  color: white;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.22);
+
+  animation: fadeUp 1.1s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stats inner layout */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.stats-note {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 800px) {
+  .stats-card {
+    position: static;
+    margin-top: 12px;
+    width: 90%;
+    transform: translateY(0);
+  }
+}
